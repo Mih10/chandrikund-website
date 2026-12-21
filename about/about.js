@@ -9,7 +9,7 @@ controls.forEach(btn=>btn.onclick=()=>{
  controls.forEach(c=>c.setAttribute('aria-pressed',String(c===btn)));
  show.classList.toggle('money',money);
  desc.textContent=money?'Start with your monthly income. Set a daily budget and record purchases to see how much you have left.':planner;
- link.href=money?'../chandranidhi/index.html':'../chandrakram/index.html';
+ link.href=money?'../chandranidhi/':'../chandrakram/';
  link.textContent=money?'Explore Chandranidhi ↗':'Explore Chandrakram ↗';
  show.querySelectorAll('img').forEach((im,i)=>{
   im.src='../img/'+key+'-'+(i?3:1)+'.webp';

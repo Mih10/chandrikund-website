@@ -5,8 +5,8 @@ for (const p of projects) {
   const card = document.createElement('a');
   card.href = p.url;
   card.className = 'work';
-  const kram = p.url === 'chandrakram/index.html';
-  const nidhi = p.url === 'chandranidhi/index.html';
+  const kram = p.url === 'chandrakram/';
+  const nidhi = p.url === 'chandranidhi/';
   card.innerHTML = '<h3></h3><div class="byline"></div><img alt="">';
   card.querySelector('h3').textContent = kram ? 'Plan your day. Finish it.' : nidhi ? 'Know what you can spend today.' : p.title;
   card.querySelector('.byline').textContent = kram ? 'Daily planner' : nidhi ? 'Budget tracker' : p.category+' · '+p.creator;
