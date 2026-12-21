@@ -9,7 +9,7 @@ for (const p of projects) {
   const nidhi = p.url === 'chandranidhi/';
   card.innerHTML = '<h3></h3><div class="byline"></div><img alt="">';
   card.querySelector('h3').textContent = kram ? 'Plan your day. Finish it.' : nidhi ? 'Know what you can spend today.' : p.title;
-  card.querySelector('.byline').textContent = kram ? 'Daily planner' : nidhi ? 'Budget tracker' : p.category+' · '+p.creator;
+  card.querySelector('.byline').textContent = kram ? 'Daily planner' : nidhi ? 'Budget & expense tracker' : p.category+' · '+p.creator;
   if (kram) card.querySelector('h3').innerHTML='Plan your day.<br>Finish it.';
   card.querySelector('img').src = p.cover;
   if (!p.second) card.classList.add('custom-cover');
