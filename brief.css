@@ -55,3 +55,6 @@
 #brief textarea[name=idea]::placeholder{font:inherit;color:#78869f;opacity:1}
 #brief #suggest{margin-top:5px}
 #brief #projectType{margin:0 0 18px} #brief #projectType label{flex:1 0 auto;text-align:center;padding-inline:10px}
+
+.hp{position:absolute!important;left:-9999px;width:1px;height:1px;opacity:0;pointer-events:none}
+.privacy-note{margin:2px 0 14px;font-size:12px;line-height:1.5;color:#5a6a8c}

@@ -28,58 +28,38 @@
  const send=$('sendInquiry'),status=$('sendStatus');
  send.disabled=false;
  form.addEventListener('input',()=>{status.textContent=''});
- let previousData,requestId;
- form.onsubmit=e=>{
-  e.preventDefault();
-  if(!idea.value.trim()){idea.value=idea.placeholder;update()}
-  const body='Name: '+person.value.trim()+'\nEmail: '+email.value.trim()+'\nProject: '+project.value+'\n\n'+idea.value.trim();
-  status.className='';
-  status.textContent='Your email app should open with your message. Press Send there. If it does not open, write to hello@chandrikund.com.';
-  location.href='mailto:hello@chandrikund.com?subject='+encodeURIComponent('Project inquiry: '+project.value)+'&body='+encodeURIComponent(body);
- };
- const sendByServer=async e=>{
+ const ENDPOINT='https://script.google.com/macros/s/AKfycbz-5mg_wZC8vQ4qMriXLAtts13IuVCqODdI9A9vM_T0LCA_tfaAXJoXKEcfdPIVvvmqYg/exec';
+ form.onsubmit=async e=>{
   e.preventDefault();
   if(send.disabled)return;
   if(!idea.value.trim()){idea.value=idea.placeholder;update()}
   status.className='error';
-  if(location.protocol==='file:'){
-   status.textContent='Open the website through a web server to send inquiries. This local file cannot send email.';
-   return;
-  }
-  const payload={name:person.value.trim(),email:email.value.trim(),project:project.value,message:idea.value.trim()};
-  const key=JSON.stringify(payload);
-  if(previousData!==key){
-    requestId=Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
-    previousData=key;
-  }
-  payload.id=requestId;
+  const payload={name:person.value.trim(),email:email.value.trim(),project:project.value,message:idea.value.trim(),website:(form.elements.website||{}).value||''};
   const controls=[...form.querySelectorAll('button,input,textarea')].filter(el=>!el.disabled);
   controls.forEach(el=>el.disabled=true);
   send.textContent='Sending…';
   status.textContent='';
+  const fail='We could not send your message. It is still here. Please try again, or email hello@chandrikund.com.';
   try{
-   for(let attempt=0;attempt<3;attempt++){
-    const abort=new AbortController();
-    const timer=setTimeout(()=>abort.abort(),7000);
-    try{
-     const response=await fetch(form.action,{method:'POST',headers:{'Content-Type':'application/json',Accept:'application/json'},body:JSON.stringify(payload),signal:abort.signal});
-     if(response.status===400||response.status===429){
-       status.textContent=response.status===429?'Please wait a minute before retrying. Your message is still here.':'Please check your name and email, then try again.';
-       return;
-     }
-     if(response.status!==202||(await response.json()).success!==true)throw Error();
-     break;
-    }catch(err){
-     if(attempt===2)throw err;
-     await new Promise(resolve=>setTimeout(resolve,500*(attempt+1)));
-    }finally{clearTimeout(timer)}
+   const abort=new AbortController();
+   const timer=setTimeout(()=>abort.abort(),20000);
+   // Plain text keeps this a simple request, so the browser sends it straight away.
+   const response=await fetch(ENDPOINT,{method:'POST',headers:{'Content-Type':'text/plain;charset=utf-8'},body:JSON.stringify(payload),signal:abort.signal});
+   clearTimeout(timer);
+   const result=await response.json();
+   if(result.success){
+    form.reset();
+    status.className='';
+    status.textContent='Thank you! We received your inquiry.';
+   }else if(result.reason==='wait'){
+    status.textContent='Please wait a minute before sending another message. Your message is still here.';
+   }else if(result.reason==='invalid'){
+    status.textContent='Please check your name, email and message, then try again.';
+   }else{
+    status.textContent=fail;
    }
-   previousData=null;
-   form.reset();
-   status.className='';
-   status.textContent='Thank you! We received your inquiry.';
   }catch{
-   status.textContent='We couldn’t confirm submission. Your message is still here. Please retry or email hello@chandrikund.com.';
+   status.textContent=fail;
   }finally{
    controls.forEach(el=>el.disabled=false);
    send.innerHTML='Send inquiry <span>→</span>';
