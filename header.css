@@ -1,0 +1,38 @@
+/* One header for every page: even spacing, a colour for each item, current place highlighted. */
+html body header.mast nav{gap:6px;align-items:center}
+html body header.mast nav a:nth-child(n){--c:#2350dd;display:inline-flex;align-items:center;justify-content:center;min-height:40px;height:40px;margin:0;padding:0 16px;border-radius:40px;font-size:15px;font-weight:600;line-height:1;color:#344462;white-space:nowrap;text-decoration:none;transition:color .2s,background .2s,transform .2s}
+html body header.mast nav a:nth-child(n)::after{content:none}
+html body header.mast nav a:nth-child(2){--c:#8b45d9}
+html body header.mast nav a:nth-child(3){--c:#c2255c}
+html body header.mast nav a:nth-child(4){--c:#087f5b}
+html body header.mast nav a:nth-child(5){--c:#c2500a}
+html body header.mast nav a:nth-child(n):is(:hover,:focus-visible){color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);transform:translateY(-2px)}
+html body header.mast nav a:nth-child(n)[aria-current]{color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);font-weight:800}
+html body header.mast nav a:nth-child(n):active{transform:scale(.95)}
+html body header.mast nav details.policy{display:inline-flex;align-items:center;height:40px;margin:0}
+html body header.mast nav details.policy summary{height:40px;min-height:40px;box-sizing:border-box;line-height:1;font-size:15px}
+html body header.mast nav details.policy .drop a:nth-child(n){height:auto;min-height:40px;justify-content:flex-start;border-radius:0 12px 12px 0;padding:0 14px;font-size:14px}
+html body header.mast nav details.policy .drop a:nth-child(n):is(:hover,:focus-visible,[aria-current]){color:#fff;background:var(--c)}
+html body header.mast nav details.policy .drop a:nth-child(2){--c:#8b45d9}
+html body header.mast nav details.policy .drop a:nth-child(3){--c:#099268}
+html body header.mast nav details.policy .drop a:nth-child(4){--c:#e8590c}
+html body header.mast .wrap>.contact{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;min-height:44px;box-sizing:border-box;margin-block:0;padding:0 22px;border-radius:40px;font-size:15px;line-height:1;transition:transform .2s,filter .2s}
+html body header.mast .wrap>.contact:hover{transform:translateY(-2px);filter:brightness(1.12)}
+html body header.mast .wrap>.contact:active{transform:scale(.95)}
+@media(min-width:1101px){
+ html body header.mast .wrap{display:flex;flex-wrap:nowrap;align-items:center;column-gap:18px}
+ html body header.mast .wrap>.brand{margin-right:auto}
+ html body header.mast .wrap>nav{order:0;width:auto;margin:0}
+ html body header.mast .wrap>.contact{order:1;margin:0}
+}
+@media(max-width:760px){
+ html body header.mast nav{gap:2px;justify-content:center}
+ html body header.mast.product-nav nav{justify-content:space-between;gap:0}
+ html body header.mast nav a:nth-child(n){height:32px;min-height:32px;padding:0 12px;font-size:13px}
+ html body header.mast.product-nav nav a:nth-child(n){padding:0 5px;font-size:clamp(9.8px,2.8vw,13px)}
+ html body header.mast nav details.policy{height:32px}
+ html body header.mast nav details.policy summary{height:30px;min-height:30px;font-size:clamp(9.8px,2.8vw,13px);padding:0 8px}
+ html body header.mast nav details.policy .drop a:nth-child(n){font-size:14px;padding:0 14px}
+ html body header.mast .wrap>.contact{height:40px;min-height:40px;padding:0 16px;font-size:13px}
+}
+@media(prefers-reduced-motion:reduce){html body header.mast nav a,html body header.mast .wrap>.contact{transition:none!important;transform:none!important}}

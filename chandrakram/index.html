@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chandrakram – Daily task planner</title>
+<meta name="description" content="Plan your day, get reminders, tick tasks off and keep your streak going.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://chandrikund.com/chandrakram/">
+<meta property="og:title" content="Chandrakram – Daily task planner">
+<meta property="og:description" content="Plan your day, get reminders, tick tasks off and keep your streak going.">
+<meta property="og:url" content="https://chandrikund.com/chandrakram/">
+<meta property="og:image" content="https://chandrikund.com/logo/circle.png">
+<link rel="icon" href="../logo/circle.png">
+<link rel="apple-touch-icon" href="../logo/circle.png">
+<link rel="stylesheet" href="../style.css?v=labs4">
+<link rel="stylesheet" href="../labs.css?v=lightfooter1">
+<link rel="stylesheet" href="planner.css?v=6"><script defer src="planner.js?v=7"></script>
+<noscript><style>.play-demo,#reset,.progress-track,.pad output{display:none}.switches button small{display:block;position:static}.switches{display:block}</style></noscript>
+<link rel="stylesheet" href="../menu.css?v=5">
+<script defer src="../menu.js?v=1"></script>
+<link rel="stylesheet" href="../header.css?v=1">
+<script defer src="../header.js?v=1"></script>
+<link rel="stylesheet" href="../plans.css?v=1">
+</head>
+<body id="top" class="kram">
+<header class="mast product-nav"><div class="wrap">
+<a class="brand" href="../index.html" aria-label="Chandrikund AI Labs home"><img class="studio-logo" src="../logo/circle.png" alt=""><span>Chandrikund <strong>AI Labs</strong></span></a>
+<nav aria-label="Main"><a href="#top" aria-current="page">Chandrakram</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><details class="policy"><summary>Policies</summary><div class="drop"><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a><a href="refund-policy/index.html">Refunds</a><a href="delete-account/index.html">Delete account</a></div></details></nav>
+<a class="contact" href="../index.html#submit">Inquiry <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<div class="opening"><div class="wrap hero-grid">
+<div class="headline">
+<div class="app-sign"><img src="../img/kram-icon.webp" width="72" height="72" alt=""><div>Chandrakram<small>Daily planner for Android</small></div></div>
+<h1>Pick three.<br><em>Start with one.</em><svg aria-hidden="true" viewBox="0 0 90 84"><path d="M11 44Q20 53 32 70Q52 31 81 10"/></svg></h1>
+<p>Choose your top three tasks.<br>Start with just five minutes.</p>
+<div class="hero-actions">
+<a class="primary try" href="#how">Try the planner <span aria-hidden="true">↓</span></a>
+<button class="play-demo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg>Play demo</button>
+</div>
+<div class="availability"><svg aria-hidden="true" width="17" height="19" viewBox="0 0 32 36"><path fill="#4285f4" d="M2 1L19 18 2 35Q0 34 0 31V5Q0 2 2 1"/><path fill="#34a853" d="M2 1Q4 0 7 2L25 12 19 18Z"/><path fill="#fbbc04" d="M25 12L31 16Q34 18 31 20L25 24 19 18Z"/><path fill="#ea4335" d="M2 35L19 18 25 24 7 34Q4 36 2 35"/></svg>Coming soon on Google Play</div>
+<dialog id="walkthrough" aria-label="Chandrakram app tour">
+<button class="close" aria-label="Close tour">×</button>
+<div class="tour-layout">
+<img class="demo-image" src="../img/kram-1.webp?v=7" alt="Today’s priorities">
+<div><span class="over" id="position">01 / 04</span>
+<h2 id="tour-title">Today</h2><p id="description"></p>
+<div class="tour-controls"><button aria-label="Previous screen">←</button><button id="playPause">Pause</button><button aria-label="Next screen">→</button></div>
+</div></div></dialog>
+</div>
+<div class="show-phone">
+<div class="dial" aria-hidden="true"><div></div></div>
+<div class="device"><img src="../img/kram-1.webp?v=7" width="540" height="1080" alt="Chandrakram showing today’s calendar and top three tasks"></div>
+<div class="done-tag"><i>✓</i><div><small>Task complete</small>Morning walk</div></div>
+<div class="timer-tag"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="15" cy="17" r="10.5"/><path d="M12 2h6M15 2v4m7 3 3-3M15 11v6l4 2"/></svg>5 min</div>
+</div></div></div>
+<section id="how"><div class="wrap duo">
+<div><span class="over">How it works</span><h2>What’s on your<br><em>Top 3 today?</em></h2>
+<p>Start with three things you’d like to finish. Edit a sample task, then check it off to see your progress.</p>
+<small>This demo stays on the page. Refreshing clears your changes.</small></div>
+<div class="pad">
+<div class="pad-head"><h3>Today’s Top 3</h3><button id="reset" type="button">↻ Reset</button></div>
+<div class="progress-track"><div></div></div>
+<div id="tasks"><div class="task-line"><input type="checkbox" aria-label="Complete task 1"><input type="text" aria-label="Edit task 1" maxlength="56" placeholder="Add a task" value="Finish the report"><span>01</span></div><div class="task-line"><input type="checkbox" aria-label="Complete task 2"><input type="text" aria-label="Edit task 2" maxlength="56" placeholder="Add a task" value="Go for a walk"><span>02</span></div><div class="task-line"><input type="checkbox" aria-label="Complete task 3"><input type="text" aria-label="Edit task 3" maxlength="56" placeholder="Add a task" value="Read 10 pages"><span>03</span></div></div><output aria-live="polite">0 of 3 complete</output></div></div></section>
+<section id="features"><div class="wrap duo">
+<div class="tour"><div class="device"><img id="screen" src="../img/kram-1.webp?v=7" width="540" height="1080" alt="Today’s priorities"></div></div>
+<div><span class="over">Inside Chandrakram</span><h2>From first task<br>to <em>last tick.</em></h2>
+<div class="switches"><button aria-pressed="true" data-screen="1" aria-controls="screen"><span>01</span><strong>Today</strong><i aria-hidden="true">↗</i><small>See your Top 3 first, with the rest of your list just below.</small></button><button aria-pressed="false" data-screen="2" aria-controls="screen"><span>02</span><strong>Calendar</strong><i aria-hidden="true">↗</i><small>Give each task a date and time. Move unfinished work to a day that suits you.</small></button><button aria-pressed="false" data-screen="3" aria-controls="screen"><span>03</span><strong>Focus</strong><i aria-hidden="true">↗</i><small>Choose one task and start with five minutes. You can decide what comes next.</small></button><button aria-pressed="false" data-screen="4" aria-controls="screen"><span>04</span><strong>Wins</strong><i aria-hidden="true">↗</i><small>Review streaks and insights with Pro. Plus adds a productivity score and weekly review.</small></button></div><small>Screens show sample tasks.</small></div></div></section><section id="plans" class="alt"><div class="wrap"><h2 class="center">Choose your <em>plan.</em></h2><div class="grid plans"><div class="card"><h3>Free</h3><div class="price">₹0 <small>Free plan</small></div><ul><li>Tasks, Top 3 and calendar</li><li>Reminders at the task time</li><li>Task ideas while you type</li><li>Badges</li></ul></div><div class="card"><h3>Pro</h3><div class="price">₹299 <small>per year or ₹39 monthly</small></div><ul><li>Everything in Free</li><li>Add tasks by typing or voice</li><li>Repeating tasks</li><li>Suggested steps and Plan my day</li><li>Streaks, heatmap and insights</li><li>Your own lists, early reminders, more themes</li></ul></div><div class="card best"><h3>Plus</h3><div class="price">₹399 <small>per year</small></div><ul><li>Everything in Pro</li><li>Ready-made routines</li><li>Productivity score and week review</li><li>Year in review</li><li>Move all unfinished tasks at once</li><li>Gold and Midnight themes, CSV export</li></ul></div></div><p class="note">Every new account gets a 15-day free trial of Plus. No payment details needed. Prices are for India. Google Play shows your price before you buy. Plans renew until you cancel in Google Play.</p></div></section>
+<section id="faq"><div class="wrap narrow"><h2 class="center">Common <em>questions.</em></h2><details><summary>Is Chandrakram free?</summary><p>Yes. Tasks, calendar and reminders are free. Pro and Plus add more features.</p></details><details><summary>Does it work without internet?</summary><p>Yes. You can add and tick tasks offline. They sync when you are back online.</p></details><details><summary>Are there ads?</summary><p>No. There are no ads, no analytics and no tracking.</p></details><details><summary>Why did my reminder not appear?</summary><p>Check that notifications and alarms are allowed, and that battery saving is not stopping the app. Test reminders in the app’s Notification Centre or visit . Please do not rely on it for medicine or safety.</p></details><details><summary>How do I cancel a paid plan?</summary><p>Open Google Play, then Payments and subscriptions, then Subscriptions. Your plan stays until the end of the paid period. Deleting the app does not cancel it.</p></details><details><summary>How do I delete my account?</summary><p>In the app: Settings, Privacy Center, Withdraw consent & delete my account. See <a href="delete-account/index.html">account deletion</a> for other ways.</p></details></div></section>
+
+<div class="wrap support-end"><h2>Need a hand?</h2><a class="primary" href="../index.html#submit">Send inquiry ↗</a></div></main>
+<footer class="studio-footer"><div class="wrap">
+<div class="directory"><div class="signature">
+<a class="brand" href="../index.html"><img class="studio-logo" src="../logo/circle.png" width="380" height="380" alt=""><span>Chandrikund AI Labs</span></a>
+<p>Thoughtful apps for everyday life.</p>
+<a href="mailto:hello@chandrikund.com">hello@chandrikund.com ↗</a></div>
+<nav aria-label="Studio"><strong>Studio</strong><a href="../index.html">Home</a><a href="../index.html#apps">Our apps</a><a href="../about/index.html">About</a><a href="../index.html#submit">Send inquiry</a></nav><nav aria-label="Chandrakram"><strong><a href="../chandrakram/index.html">Chandrakram ↗</a></strong><a href="../chandrakram/privacy/index.html">Privacy</a><a href="../chandrakram/terms/index.html">Terms</a><a href="../chandrakram/refund-policy/index.html">Refunds</a><a href="../chandrakram/delete-account/index.html">Delete account</a></nav><nav aria-label="Chandranidhi"><strong><a href="../chandranidhi/index.html">Chandranidhi ↗</a></strong><a href="../chandranidhi/privacy/index.html">Privacy</a><a href="../chandranidhi/terms/index.html">Terms</a><a href="../chandranidhi/refund-policy/index.html">Refunds</a><a href="../chandranidhi/delete-account/index.html">Delete account</a></nav></div><div class="baseline"><span>© 2026 Chandrikund AI Labs</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<script src="../site.js?v=mast5" defer></script>
+</body>
+</html>
+

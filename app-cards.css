@@ -1,0 +1,27 @@
+#apps{padding-top:36px}
+#gallery .work{padding:2.5% 3%;justify-content:flex-start;min-height:0}
+.identity{display:flex;align-items:center;gap:12px;font-weight:800;font-size:clamp(17px,1.65vw,23px);letter-spacing:-.035em;margin-bottom:24px}
+.identity img,#gallery .identity img{position:static;width:clamp(38px,3.6vw,52px);aspect-ratio:1;border-radius:23%;border:0;transform:none;box-shadow:0 0 0 1px #fff6,0 5px 14px #001f5133}
+#gallery .work h3{font-size:clamp(24px,2.6vw,37px)}
+#gallery .byline{margin:10px 0 22px}
+#gallery .work b{margin-top:auto}
+#gallery .work>img{top:14%}
+@media(max-width:940px){#gallery .work{padding:26px 5%}}
+@media(max-width:540px){.identity{font-size:15px;gap:7px}.identity img,#gallery .identity img{width:32px}#gallery .work>img{top:25%}#gallery .work h3{font-size:21px}}
+#gallery .work{--cta:#204acb;container-type:inline-size}
+#gallery .work:nth-child(even){--cta:#00654b}
+.store-item{flex:0 0 calc(50% - 11px);scroll-snap-align:start;display:flex;flex-direction:column;gap:18px;align-items:center}
+#gallery .store-item .work{width:100%;flex:1 0 auto;padding:6%;min-height:290px}
+#gallery .store-item:nth-child(2) .work{background:radial-gradient(circle at 90% 55%,#ffffff20 0 39%,#ffffff12 39% 48%,transparent 48%),linear-gradient(130deg,#004e41,#01825b 66%,#57b43a)}
+#gallery .store-item .byline{margin-bottom:26px}
+.view-app{display:inline-flex;align-items:center;gap:14px;margin-top:auto;padding:0 19px 0 23px;min-height:49px;border-radius:15px;background:#fff;color:#101d38;font:800 16px Manrope;letter-spacing:-.025em;box-shadow:0 5px 12px #00163729;transition:transform .25s,box-shadow .25s}
+.view-app svg{transition:transform .3s}
+.work:is(:hover,:focus-visible) .view-app{transform:translateY(-2px);box-shadow:0 9px 20px #00163740}
+.work:is(:hover,:focus-visible) .view-app svg{transform:translateX(4px)}
+.work:active .view-app{transform:scale(.97)}
+@media(max-width:540px){.view-app{min-height:44px;font-size:14px;padding:0 14px 0 17px;gap:9px}.view-app svg{width:20px}}
+@media(max-width:940px){.store-item{flex-basis:100%}}
+@media(max-width:540px){#gallery .store-item .work{min-height:245px}}
+@media(min-width:941px){#positions{display:none}}
+
+#gallery .store-item .identity img{transform:none}

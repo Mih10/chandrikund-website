@@ -1,0 +1,87 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Chandranidhi – Budget and expense tracker</title>
+<meta name="description" content="Turn your salary into a daily budget and see what you can still spend today.">
+<meta name="theme-color" content="#ffffff">
+<link rel="canonical" href="https://chandrikund.com/chandranidhi/">
+<meta property="og:title" content="Chandranidhi – Budget and expense tracker">
+<meta property="og:description" content="Turn your salary into a daily budget and see what you can still spend today.">
+<meta property="og:url" content="https://chandrikund.com/chandranidhi/">
+<meta property="og:image" content="https://chandrikund.com/logo/circle.png">
+<link rel="icon" href="../logo/circle.png">
+<link rel="apple-touch-icon" href="../logo/circle.png">
+<link rel="stylesheet" href="../style.css?v=labs4">
+<link rel="stylesheet" href="../labs.css?v=circle4">
+<link rel="stylesheet" href="budget.css?v=10"><script defer src="budget.js?v=9"></script>
+<noscript><style>.play-demo,#reset,.progress-track,.pad output{display:none}.switches button small{display:block;position:static}.switches{display:block}</style></noscript>
+<link rel="stylesheet" href="../menu.css?v=5">
+<script defer src="../menu.js?v=1"></script>
+<link rel="stylesheet" href="../header.css?v=1">
+<script defer src="../header.js?v=1"></script>
+<link rel="stylesheet" href="../plans.css?v=1">
+</head>
+<body id="top" class="nidhi">
+<header class="mast product-nav"><div class="wrap">
+<a class="brand" href="../index.html" aria-label="Chandrikund AI Labs home"><img class="studio-logo" src="../logo/circle.png" alt=""><span>Chandrikund <strong>AI Labs</strong></span></a>
+<nav aria-label="Main"><a href="#top" aria-current="page">Chandranidhi</a><a href="#how">How it works</a><a href="#features">Features</a><a href="#plans">Plans</a><a href="#faq">FAQ</a><details class="policy"><summary>Policies</summary><div class="drop"><a href="privacy/index.html">Privacy</a><a href="terms/index.html">Terms</a><a href="refund-policy/index.html">Refunds</a><a href="delete-account/index.html">Delete account</a></div></details></nav>
+<a class="contact" href="../index.html#submit">Inquiry <span aria-hidden="true">↗</span></a>
+</div></header>
+<main>
+<div class="opening"><div class="wrap hero-grid">
+<div class="headline">
+<div class="app-sign"><img src="../img/nidhi-icon.webp" width="72" height="72" alt=""><div>Chandranidhi<small>Budget &amp; expense tracker</small></div></div>
+<h1>Track spending.<br><em>See what’s left.</em><svg aria-hidden="true" viewBox="0 0 90 84"><path d="M11 44Q20 53 32 70Q52 31 81 10"/></svg></h1>
+<p>Set a daily budget. Log a purchase.<br>See what’s left at a glance.</p>
+<div class="hero-actions">
+<a class="primary try" href="#how">Try the planner <span aria-hidden="true">↓</span></a>
+<button class="play-demo" aria-haspopup="dialog"><svg viewBox="0 0 24 24" width="20" height="20" aria-hidden="true"><path fill="currentColor" d="M6 3v18l15-9Z"/></svg>Play demo</button>
+</div>
+<div class="availability"><svg aria-hidden="true" width="17" height="19" viewBox="0 0 32 36"><path fill="#4285f4" d="M2 1L19 18 2 35Q0 34 0 31V5Q0 2 2 1"/><path fill="#34a853" d="M2 1Q4 0 7 2L25 12 19 18Z"/><path fill="#fbbc04" d="M25 12L31 16Q34 18 31 20L25 24 19 18Z"/><path fill="#ea4335" d="M2 35L19 18 25 24 7 34Q4 36 2 35"/></svg>Coming soon on Google Play</div>
+<dialog id="walkthrough" aria-label="Chandranidhi app tour">
+<button class="close" aria-label="Close tour">×</button>
+<div class="tour-layout">
+<div class="tour-shot"><img class="demo-image" src="app-1.webp" alt="Home showing ₹1,535 left today"></div>
+<div><span class="over" id="position">01 / 04</span>
+<h2 id="tour-title">Home</h2><p id="description"></p>
+<div class="tour-controls"><button aria-label="Previous screen">←</button><button id="playPause">Pause</button><button aria-label="Next screen">→</button></div>
+</div></div></dialog>
+</div>
+<div class="show-phone">
+<svg class="ledger" aria-hidden="true" viewBox="0 0 550 460">
+<defs><linearGradient id="bars" x2="0" y2="1"><stop stop-color="#2452ef"/><stop offset="1" stop-color="#82aaff" stop-opacity=".18"/></linearGradient></defs>
+<path stroke="#7394de" stroke-dasharray="3 7" opacity=".55" d="M0 60h550M0 150h550M0 240h550M0 330h550M0 420h550"/>
+<g fill="url(#bars)"><rect x="4" y="315" width="38" height="105" rx="13" style="--i:0"/><rect x="60" y="245" width="38" height="175" rx="13" style="--i:1"/><rect x="116" y="274" width="38" height="146" rx="13" style="--i:2"/><rect x="172" y="205" width="38" height="215" rx="13" style="--i:3"/><rect x="228" y="240" width="38" height="180" rx="13" style="--i:4"/><rect x="284" y="172" width="38" height="248" rx="13" style="--i:5"/><rect x="340" y="129" width="38" height="291" rx="13" style="--i:6"/><rect x="396" y="174" width="38" height="246" rx="13" style="--i:7"/><rect x="452" y="115" width="38" height="305" rx="13" style="--i:8"/><rect x="508" y="56" width="38" height="364" rx="13" style="--i:9"/></g>
+<path class="trend" pathLength="1" d="M8 276L79 193L135 219L245 112L365 156L419 201L475 155L527 39" stroke="#009977" fill="none" stroke-width="6" stroke-linejoin="round" stroke-linecap="round"/>
+<g fill="#008567" stroke="white" stroke-width="4"><circle cx="79" cy="193" r="9"/><circle cx="475" cy="155" r="9"/><circle cx="527" cy="39" r="10"/></g></svg>
+<div class="device"><img src="app-1.webp" width="390" height="844" alt="Chandranidhi home showing ₹1,535 left today"></div>
+<div class="done-tag"><i>₹</i><div><small>Left today</small>₹1,535</div></div>
+<div class="timer-tag"><svg viewBox="0 0 30 30" aria-hidden="true"><rect x="3" y="7" width="24" height="18" rx="4"/><path d="M26 13h-7a3 3 0 0 0 0 6h7M5 7l16-4v4"/></svg>₹1,935</div>
+</div></div></div>
+<section id="how"><div class="wrap duo">
+<div><span class="over">How it works</span><h2>How much is<br><em>left today?</em></h2>
+<p>What if lunch costs ₹250? Change any amount and see what’s left for the rest of your day.</p>
+<small>Try it with sample amounts. No bank connection needed.</small></div>
+<div class="pad">
+<div class="pad-head"><h3>Today’s budget</h3><button id="reset" type="button">↻ Reset</button></div>
+<label class="money-line">Daily budget<span>₹ <input type="number" min="0" max="99999999" step="0.01" inputmode="decimal" autocomplete="off" value="1935"></span></label><label class="money-line">Breakfast<span>₹ <input type="number" min="0" max="99999999" step="0.01" inputmode="decimal" autocomplete="off" value="120"></span></label><label class="money-line">Bus<span>₹ <input type="number" min="0" max="99999999" step="0.01" inputmode="decimal" autocomplete="off" value="60"></span></label><label class="money-line">Lunch<span>₹ <input type="number" min="0" max="99999999" step="0.01" inputmode="decimal" autocomplete="off" value="220"></span></label><div class="balance"><output aria-live="polite">₹1,535 left today</output><div class="progress-track" aria-hidden="true"><div></div></div><span id="spent"></span></div></div></div></section>
+<section id="features"><div class="wrap duo">
+<div class="tour"><div class="device"><img id="screen" src="app-1.webp" width="390" height="844" alt="Home showing ₹1,535 left today"></div></div>
+<div><span class="over">Inside Chandranidhi</span><h2>See where your<br><em>money goes.</em></h2>
+<div class="switches"><button aria-pressed="true" data-screen="1" aria-controls="screen"><span>01</span><strong>Home</strong><i aria-hidden="true">↗</i><small>See what’s left today and compare your spending across the week.</small></button><button aria-pressed="false" data-screen="2" aria-controls="screen"><span>02</span><strong>Track</strong><i aria-hidden="true">↗</i><small>Breakfast, a bus ride and lunch add up to ₹400. Open any day to check each purchase.</small></button><button aria-pressed="false" data-screen="3" aria-controls="screen"><span>03</span><strong>Bills</strong><i aria-hidden="true">↗</i><small>See what your subscriptions cost each year and which ones renew next.</small></button><button aria-pressed="false" data-screen="4" aria-controls="screen"><span>04</span><strong>Review</strong><i aria-hidden="true">↗</i><small>Look back at the month in a short story built from your entries.</small></button></div><small>Screens show sample amounts.</small></div></div></section><section id="plans" class="alt"><div class="wrap"><h2 class="center">Choose your <em>plan.</em></h2><div class="grid plans diamond"><div class="card"><h3>Free</h3><div class="price">₹0 <small>Free plan</small></div><ul><li>Daily budget and unlimited entries</li><li>Spending stats and monthly review</li><li>Track up to 5 subscriptions</li></ul></div><div class="card"><h3>Pro</h3><div class="price">₹399 <small>per year or ₹60 monthly</small></div><ul><li>Everything in Free</li><li>Unlimited tracking and categories</li><li>Excel and PDF reports</li><li>Private page lock</li><li>Smart alerts</li></ul></div><div class="card best"><h3>Plus</h3><div class="price">₹499 <small>per year</small></div><ul><li>Everything in Free</li><li>Unlimited tracking and categories</li><li>Excel and PDF reports</li><li>Private page lock</li><li>Smart alerts</li><li>Savings finder</li><li>Year in review</li></ul></div></div><p class="note">Planned pricing. Paid plans are coming soon, with a one-time 15-day Plus trial. No card required.</p></div></section>
+<section id="faq"><div class="wrap narrow"><h2 class="center">Common <em>questions.</em></h2><details><summary>Does it read my SMS or connect to my bank?</summary><p>No. You type your entries yourself. The app does not read SMS and does not connect to any bank.</p></details><details><summary>Is it a bank or an investment app?</summary><p>No. It is a personal record keeper. It is not a bank, NBFC, Nidhi company, broker or investment adviser, does not move your money and gives no financial advice.</p></details><details><summary>Can I lock the app?</summary><p>Yes, with a PIN or your fingerprint.</p></details><details><summary>What if I change my phone?</summary><p>When you are signed in, your records are copied to your own account and come back on the new phone.</p></details><details><summary>When can I get it?</summary><p>It is not on Google Play yet. It is coming soon.</p></details><details><summary>How do I delete my account?</summary><p>In the app: Settings, then Delete account. See <a href="delete-account/index.html">account deletion</a> for other ways.</p></details></div></section>
+
+<div class="wrap support-end"><h2>Need a hand?</h2><a class="primary" href="../index.html#submit">Send inquiry ↗</a></div></main>
+<footer class="studio-footer"><div class="wrap">
+<div class="directory"><div class="signature">
+<a class="brand" href="../index.html"><img class="studio-logo" src="../logo/circle.png" width="380" height="380" alt=""><span>Chandrikund AI Labs</span></a>
+<p>Thoughtful apps for everyday life.</p>
+<a href="mailto:hello@chandrikund.com">hello@chandrikund.com ↗</a></div>
+<nav aria-label="Studio"><strong>Studio</strong><a href="../index.html">Home</a><a href="../index.html#apps">Our apps</a><a href="../about/index.html">About</a><a href="../index.html#submit">Send inquiry</a></nav><nav aria-label="Chandrakram"><strong><a href="../chandrakram/index.html">Chandrakram ↗</a></strong><a href="../chandrakram/privacy/index.html">Privacy</a><a href="../chandrakram/terms/index.html">Terms</a><a href="../chandrakram/refund-policy/index.html">Refunds</a><a href="../chandrakram/delete-account/index.html">Delete account</a></nav><nav aria-label="Chandranidhi"><strong><a href="../chandranidhi/index.html">Chandranidhi ↗</a></strong><a href="../chandranidhi/privacy/index.html">Privacy</a><a href="../chandranidhi/terms/index.html">Terms</a><a href="../chandranidhi/refund-policy/index.html">Refunds</a><a href="../chandranidhi/delete-account/index.html">Delete account</a></nav></div><div class="baseline"><span>© 2026 Chandrikund AI Labs</span><a href="#top">Back to top ↑</a></div>
+</div></footer>
+<script src="../site.js?v=mast5" defer></script>
+</body>
+</html>
+

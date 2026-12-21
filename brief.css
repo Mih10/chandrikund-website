@@ -1,0 +1,57 @@
+#submit{position:relative;overflow:hidden;background:radial-gradient(ellipse at 18% 110%,#134cb8,transparent 50%),linear-gradient(120deg,#091839,#112967 64%,#123598)}
+.pitch{color:white;padding-bottom:72px}
+.pitch h2{margin-bottom:26px}
+.pitch h2 em{color:#9ddcff}
+.pitch p{color:#d2e2ff;max-width:345px}
+.pitch>a{color:white;display:inline-block;border-bottom:1px solid #abd9ff70;padding-bottom:4px}
+.signal{position:absolute;bottom:1%;left:-5%;width:64%;pointer-events:none;mask-image:linear-gradient(90deg,black 60%,transparent)}
+.signal svg{display:block;fill:none;stroke-width:1}
+.signal path{animation:pulseWave 6s ease-in-out infinite alternate;transform-origin:center}
+@keyframes pulseWave{to{transform:translateY(-12px) scaleY(.68)}}
+#brief{position:relative;box-shadow:0 28px 65px #030f3640;padding:clamp(24px,2.65vw,38px)}
+.brief-head{display:flex;align-items:center;justify-content:space-between}
+#brief h3{font-size:clamp(22px,2vw,28px);letter-spacing:-.045em;margin:0 0 22px}
+#steps{display:flex;gap:4px;margin-bottom:19px}
+#steps i{height:5px;width:21px;border-radius:6px;background:#e1e8f6;transition:.35s}
+#steps .done{background:#2555e9}
+#brief fieldset label:has(:checked){background:#204ad8;color:white}
+#brief input:not([type=radio]),#brief textarea{font-size:16px;background:#f8faff;border-color:#dce4f4;color:#122552}
+#brief input::placeholder,#brief textarea::placeholder{color:#647490;font-size:14px}
+#brief textarea:focus,#brief input:focus{background:white}
+.assist{display:flex;align-items:center;justify-content:space-between;font-size:12px;color:#566683;margin-top:6px}
+#shortcut{color:#234bd8;font-weight:600}
+#brief button:not(.explore),#delivery a{font:800 14px Manrope;border:0;border-radius:10px;color:#153fb3;background:#eef4ff;padding:11px 14px;cursor:pointer}
+#brief #suggest,#brief #polish{margin:8px 6px 0 0;animation:liftIn .24s ease-out}
+#brief button:disabled{opacity:.55;cursor:default}
+#brief .explore{margin-top:14px;background:linear-gradient(105deg,#183bc4,#305ffa,#143bc9);background-size:180% 100%;transition:background-position .5s,box-shadow .4s,transform .3s}
+#brief .explore:hover{background-position:right;box-shadow:0 8px 18px #2654d82f}
+#brief .explore:active{transform:scale(.98)}
+#brief [hidden]{display:none!important}
+#brief #back{margin-bottom:18px}
+#delivery #compose{background:#214bdc;color:white}
+#delivery div{gap:8px}
+#delivery output,#aiStatus{display:block;color:#2749ae}
+#refined{padding:14px;background:#f7faff;border-radius:12px}
+#refined p{margin:0 0 10px}
+@media(max-width:940px){
+ #submit .inquiry{max-width:680px}
+ .pitch{padding:0}
+ .signal{top:40px;left:55%;width:72%;bottom:auto;opacity:.5;mask-image:linear-gradient(90deg,transparent,black 48%)}
+ .pitch p{max-width:75%}
+}
+@media(max-width:540px){
+ #brief{padding:22px 18px}
+ .pitch p{max-width:94%;font-size:15px}
+ #brief .pair{gap:10px;margin:14px 0}
+ #steps i{width:13px}
+ #brief h3{margin-bottom:16px}
+ #brief legend{margin-bottom:7px}
+ #brief fieldset label{padding-block:10px}
+ #shortcut{font-size:0}
+ #shortcut:not(:empty):after{content:'Tap below to fill';font-size:12px}
+}
+
+#brief textarea[name=idea]{font-size:16px;line-height:1.45;min-height:8em;color:#122552;field-sizing:content}
+#brief textarea[name=idea]::placeholder{font:inherit;color:#78869f;opacity:1}
+#brief #suggest{margin-top:5px}
+#brief #projectType{margin:0 0 18px} #brief #projectType label{flex:1 0 auto;text-align:center;padding-inline:10px}
