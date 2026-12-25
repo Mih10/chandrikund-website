@@ -29,12 +29,45 @@
  send.disabled=false;
  form.addEventListener('input',()=>{status.textContent=''});
  const ENDPOINT='https://script.google.com/macros/s/AKfycbz-5mg_wZC8vQ4qMriXLAtts13IuVCqODdI9A9vM_T0LCA_tfaAXJoXKEcfdPIVvvmqYg/exec';
+ // "I'm not a robot" box (Google reCAPTCHA). Off while the site key is empty.
+ // The site key is public. The secret key is only in the Google script, never here.
+ const SITE_KEY='6LdN9VAuAAAAALpHg9ObGVCl_d4zzgRxVFKQYNkI';
+ const isLocal=['localhost','127.0.0.1'].includes(location.hostname);
+ const humanKey=isLocal?'6LeIxAcTAAAAAJcZVRqyHh71UMIEGNQ_MXjiZKhI':SITE_KEY; // Google's test key on this computer
+ let token='',widget=null;
+ if(humanKey){
+  document.querySelector('.privacy-note').append(' Google reCAPTCHA protects this form from bots.');
+  const box=$('human');
+  const fit=()=>{ // the box is 304 x 78; shrink it a little on narrow phones
+   const scale=Math.min(1,box.parentElement.clientWidth/304);
+   box.style.cssText='width:304px;height:'+Math.ceil(78*scale)+'px;margin:0 0 14px;transform-origin:left top;transform:scale('+scale+')';
+  };
+  window.onHumanReady=()=>{
+   fit();addEventListener('resize',fit);
+   widget=grecaptcha.render(box,{sitekey:humanKey,theme:'light',
+    callback:t=>{token=t;status.textContent=''},'expired-callback':()=>{token=''},'error-callback':()=>{token=''}});
+  };
+  const load=()=>{
+   const s=document.createElement('script');
+   s.src='https://www.google.com/recaptcha/api.js?onload=onHumanReady&render=explicit';
+   s.onerror=()=>{s.remove();form.addEventListener('focusin',load,{once:true})};
+   document.head.append(s);
+  };
+  // Loads only when the visitor scrolls near the form.
+  new IntersectionObserver((seen,watch)=>{if(seen.some(e=>e.isIntersecting)){watch.disconnect();load()}},{rootMargin:'300px'}).observe(form);
+ }
+ // Five messages a day from one browser, whatever email is typed.
+ const today=()=>new Date().toDateString();
+ const sentToday=()=>{try{const s=JSON.parse(localStorage.getItem('inquiries'));return s&&s.day===today()?s.n:0}catch{return 0}};
+ const countSent=()=>{try{localStorage.setItem('inquiries',JSON.stringify({day:today(),n:sentToday()+1}))}catch{}};
  form.onsubmit=async e=>{
   e.preventDefault();
   if(send.disabled)return;
   if(!idea.value.trim()){idea.value=idea.placeholder;update()}
   status.className='error';
-  const payload={name:person.value.trim(),email:email.value.trim(),project:project.value,message:idea.value.trim(),website:(form.elements.website||{}).value||''};
+  if(sentToday()>=5){status.textContent='You have sent 5 messages today. Please email us at hello@chandrikund.com.';return}
+  if(humanKey&&!token){status.textContent='Please tick "I\'m not a robot", then press Send. You can also email hello@chandrikund.com.';return}
+  const payload={name:person.value.trim(),email:email.value.trim(),project:project.value,message:idea.value.trim(),website:(form.elements.website||{}).value||'',token};
   const controls=[...form.querySelectorAll('button,input,textarea')].filter(el=>!el.disabled);
   controls.forEach(el=>el.disabled=true);
   send.textContent='Sending…';
@@ -48,11 +81,18 @@
    clearTimeout(timer);
    const result=await response.json();
    if(result.success){
+    countSent();
     form.reset();
     status.className='';
     status.textContent='Thank you! We received your inquiry.';
    }else if(result.reason==='wait'){
     status.textContent='Please wait a minute before sending another message. Your message is still here.';
+   }else if(result.reason==='daily'){
+    status.textContent='You have sent 5 messages today. Please email us at hello@chandrikund.com.';
+   }else if(result.reason==='full'){
+    status.textContent='We have received many messages today. Please email us at hello@chandrikund.com.';
+   }else if(result.reason==='human'){
+    status.textContent='Please tick "I\'m not a robot" again, then press Send.';
    }else if(result.reason==='invalid'){
     status.textContent='Please check your name, email and message, then try again.';
    }else{
@@ -61,6 +101,7 @@
   }catch{
    status.textContent=fail;
   }finally{
+   if(widget!==null&&token){token='';grecaptcha.reset(widget)} // each tick works once
    controls.forEach(el=>el.disabled=false);
    send.innerHTML='Send inquiry <span>→</span>';
    update();

@@ -1,0 +1,87 @@
+/* Lively "try it" cards (Chandrakram and Chandranidhi). Theme: white, light blue, one blue. */
+html body #how .pad.live{position:relative;transition:box-shadow .4s,border-color .4s,transform .4s}
+html body #how .pad.live:hover{border-color:#b9ccfb;box-shadow:0 26px 70px #2350dd26;transform:translateY(-4px)}
+.pad .fx{position:absolute;inset:0;overflow:hidden;pointer-events:none;border-radius:inherit;z-index:5}
+.fx .bit{position:absolute;width:9px;height:13px;border-radius:2px}
+.fx .bit.round{height:9px;border-radius:50%}
+.fx .coin,.fx .spent-tag{position:absolute;font-style:normal;line-height:1}
+.fx .coin{font-size:26px}
+.fx .spent-tag{font:800 17px Manrope,sans-serif;color:#c2255c;background:#fff;padding:6px 10px;border-radius:20px;box-shadow:0 6px 16px #0002;white-space:nowrap}
+
+/* ---------- Top 3 ---------- */
+.pad.live #tasks~output,.pad.live .pad-head+.hero+.progress-track{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0}
+.pad .hero{display:flex;align-items:center;gap:20px;margin:18px 0 10px;padding:16px 18px;border-radius:20px;background:#eef3ff;transition:background-color .4s}
+.pad .ring{position:relative;width:92px;height:92px;flex:none;display:grid;place-content:center;text-align:center}
+.pad .ring svg{position:absolute;inset:0;width:100%;height:100%;transform:rotate(-90deg)}
+.pad .ring circle{fill:#fff;stroke:#d5e1ff;stroke-width:11}
+.pad .ring .arc{fill:none;stroke:#2350dd;stroke-linecap:round;stroke-dasharray:100;stroke-dashoffset:100;transition:stroke-dashoffset .7s cubic-bezier(.3,1.3,.5,1),stroke .3s}
+.pad .ring b,.pad .ring small{position:relative;display:block;line-height:1}
+.pad .ring b{font-size:32px;font-weight:800;color:#0d214b}
+.pad .ring small{font-size:11px;font-weight:700;color:#546787;margin-top:2px}
+.pad .say strong{display:block;font-size:19px;font-weight:800;color:#0d214b;line-height:1.3}
+.pad .say span{display:block;font-size:14px;color:#47598a;margin-top:3px}
+.pad.won .hero{background:#2350dd}
+.pad.won .say strong,.pad.won .say span{color:#fff}
+.pad.won .ring circle{fill:#fff;stroke:#ffffff55}
+.pad.won .ring .arc{fill:none;stroke:#ffc93c}
+
+.pad.live .task-line{position:relative;padding:8px 10px;margin:0 -10px;border-radius:14px;border-bottom-color:transparent;transition:background-color .25s,transform .25s}
+.pad.live .task-line:hover,.pad.live .task-line:focus-within{background:#f1f5ff;transform:translateX(5px)}
+.pad.live .task-line.done{background:#eaf1ff}
+.pad.live .task-line input[type=checkbox]{appearance:none;width:30px;height:30px;margin:0;border:2px solid #9db4ee;border-radius:50%;background:#fff;display:grid;place-content:center;transition:background-color .25s,border-color .25s,transform .25s}
+.pad.live .task-line input[type=checkbox]::after{content:'';width:7px;height:13px;border:solid #fff;border-width:0 3px 3px 0;transform:translateY(-2px) rotate(45deg) scale(0);transition:transform .3s cubic-bezier(.3,1.8,.5,1)}
+.pad.live .task-line input[type=checkbox]:hover:not(:disabled){border-color:#2350dd;transform:scale(1.15);box-shadow:0 0 0 6px #2350dd1f}
+.pad.live .task-line input[type=checkbox]:checked{background:#2350dd;border-color:#2350dd}
+.pad.live .task-line input[type=checkbox]:checked::after{transform:translateY(-2px) rotate(45deg) scale(1)}
+.pad.live .task-line input[type=checkbox]:focus-visible{outline:3px solid #2350dd;outline-offset:3px}
+.pad.live .task-line input[type=checkbox]:disabled{opacity:.4;cursor:default}
+.pad.live .task-line input[type=text]{text-decoration:none;transition:color .3s}
+.pad .strike{position:absolute;top:50%;height:2.5px;border-radius:2px;background:#2350dd;transform:scaleX(0);transform-origin:left;transition:transform .4s ease;pointer-events:none}
+.pad .done .strike{transform:scaleX(1)}
+/* A soft pulse on the first circle until the visitor tries it. */
+.pad.live:not(.touched) .task-line:first-child input[type=checkbox]{animation:invite 1.8s ease-out infinite}
+@keyframes invite{0%{box-shadow:0 0 0 0 #2350dd66}70%,100%{box-shadow:0 0 0 13px #2350dd00}}
+
+/* ---------- Budget ---------- */
+.pad.live .money-line{padding:6px 10px;margin:0 -10px;border-radius:12px;transition:background-color .25s,transform .25s}
+.pad.live .money-line:hover,.pad.live .money-line:focus-within{background:#f1f5ff;transform:translateX(5px)}
+.pad.live .money-line input{padding:8px;transition:border-color .25s,box-shadow .25s}
+.pad.live .money-line input:focus{border-color:#2350dd;box-shadow:0 0 0 4px #2350dd22;outline:none;background:#fff}
+.pad .chips{display:flex;flex-wrap:wrap;align-items:center;gap:8px;margin-top:14px}
+.pad .chips span{width:100%;font-size:13px;font-weight:800;color:#47598a}
+html body main .pad .chips button{min-height:40px;padding:7px 13px;border-radius:22px;border:1.5px solid #c5d5fb;background:#fff;font:700 14px Manrope,sans-serif;color:#1c3f9e;transition:background-color .2s,color .2s,transform .2s,box-shadow .2s,border-color .2s}
+html body main .pad .chips button:hover,html body main .pad .chips button:focus-visible{background:#2350dd;border-color:#2350dd;color:#fff;transform:translateY(-4px) rotate(-2deg);box-shadow:0 10px 18px #2350dd33}
+html body main .pad .chips button:active{transform:scale(.93)}
+
+html body #how .pad.live .balance{margin-top:16px;background:#2350dd;padding:18px 20px;transition:background-color .4s}
+html body #how .pad.live.over-budget .balance{background:#b3261e}
+.pad.live .balance>output,.pad.live .balance>.progress-track,.pad.live .balance>#spent{position:static}
+.pad.live .balance>output,.pad.live .balance>.progress-track{position:absolute;width:1px;height:1px;overflow:hidden;clip-path:inset(50%);margin:0;padding:0}
+.pad.live .balance.bad>output{position:static;width:auto;height:auto;overflow:visible;clip-path:none;font-size:15px}
+.balance.bad .view{display:none}
+.balance .view{display:flex;align-items:center;gap:18px;margin-bottom:10px}
+.balance .jar{position:relative;width:96px;height:96px;flex:none;border-radius:50%;background:#fff;border:4px solid #ffffffd0;overflow:hidden;box-shadow:0 8px 20px #0003;display:grid;place-items:center}
+.balance .water{position:absolute;left:0;right:0;bottom:0;height:0;background:#8fb2ff;transition:height .9s cubic-bezier(.3,1.25,.5,1)}
+.balance .water svg{position:absolute;left:0;bottom:calc(100% - 1px);width:200%;height:12px;fill:#8fb2ff;animation:wave 2.6s linear infinite}
+.balance .jar b{position:relative;font-size:22px;font-weight:800;color:#0d214b}
+.over-budget .balance .jar{animation:alarm 1s ease-in-out infinite}
+.balance .figures{min-width:0}
+.balance .figures strong{display:block;font-size:clamp(21px,2.1vw,31px);font-weight:800;line-height:1.2;font-variant-numeric:tabular-nums;overflow-wrap:anywhere}
+.balance .figures p{margin:6px 0 0;color:#fff;font-size:14px;font-weight:600;line-height:1.4}
+html body main #how .balance #spent{display:block;font-size:13px;opacity:.88}
+@keyframes wave{to{transform:translateX(-50%)}}
+@keyframes alarm{50%{box-shadow:0 0 0 10px #ffffff33}}
+
+/* Keep the budget card short enough to see the chips and the result together. */
+html body #how .pad.live:has(.balance){padding-block:22px}
+.pad.live .money-line{padding-block:3px}
+.pad.live .money-line input{padding-block:5px}
+.pad .say{text-align:left}
+.pad .chips{display:grid;grid-template-columns:1fr 1fr;gap:6px;margin-top:10px}
+.pad .chips span{grid-column:1/-1}
+html body main .pad .chips button{min-height:36px;padding:5px 11px;font-size:13px}
+html body #how .pad.live .balance{margin-top:12px;padding:14px 18px}
+.balance .view{margin-bottom:6px}
+.balance .jar{width:84px;height:84px}
+@media(max-width:420px){.balance .jar{width:76px;height:76px}.balance .view{gap:12px}.balance .jar b{font-size:18px}.pad .hero{gap:14px;padding:14px}.pad .ring{width:78px;height:78px}.pad .say strong{font-size:17px}}
+@media(prefers-reduced-motion:reduce){.pad,.pad *{animation:none!important;transition:none!important}html body #how .pad.live:hover,.pad.live .task-line:hover,.pad.live .money-line:hover{transform:none}}
