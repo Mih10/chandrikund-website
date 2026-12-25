@@ -72,10 +72,33 @@ main section a[href^="mailto:"]:not(.pitch>a):not(.reach-cards a):hover,#visit:h
 #reset:hover{color:#c2255c;transform:translateY(-2px)}
 #positions button:hover:after{background:#5b7bd0}
 dialog button:hover{filter:brightness(.92);transform:translateY(-2px);box-shadow:0 8px 18px -10px #10224d}
-button[data-screen]:hover{filter:brightness(1.04)}
+.switches button[aria-pressed=false]:hover{box-shadow:inset 0 0 0 1.5px #2350dd}
 @media(prefers-reduced-motion:reduce){.reach-cards a,.pitch>a,#visit,.craft-actions a,.doc p>a,#reset,dialog button{transform:none!important;transition:none}}
 main section a[href]:not([class]){transition:color .25s,transform .25s}
 
 /* home, About us and not-found: page links sit on the right, beside the button */
 @media(min-width:981px){html body header.mast.mast.mast:not(.product-nav) nav{justify-content:flex-end;gap:6px}}
 html body main #brief button#sendInquiry,html body main #brief button#sendInquiry:is(:hover,:focus-visible){background:#2350dd}
+
+/* phone and tablet only: logo left, three lines right, links in a panel */
+html body header.mast .burger{display:none}
+@media(max-width:980px){
+ html body header.mast.mast.mast.has-burger .wrap{grid-template-columns:1fr auto;gap:0 8px;padding:7px 8px;border-radius:30px}
+ html body header.mast.mast.mast.has-burger .brand{grid-column:1;grid-row:1}
+ html body header.mast.mast.mast.has-burger .burger{grid-column:2;grid-row:1;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:5px;width:44px;height:44px;margin:0;padding:0;border:0;border-radius:50%;background:#2350dd;cursor:pointer}
+ html body header.mast.mast.mast.has-burger .burger i{display:block;width:18px;height:2px;border-radius:2px;background:#fff;transition:transform .25s,opacity .2s}
+ html body header.mast.mast.mast.has-burger.open .burger i:nth-child(1){transform:translateY(7px) rotate(45deg)}
+ html body header.mast.mast.mast.has-burger.open .burger i:nth-child(2){opacity:0}
+ html body header.mast.mast.mast.has-burger.open .burger i:nth-child(3){transform:translateY(-7px) rotate(-45deg)}
+ html body header.mast.mast.mast.has-burger nav,html body header.mast.mast.mast.has-burger nav:not([hidden]),html body header.mast.mast.mast.has-burger.product-nav nav{display:none}
+ html body header.mast.mast.mast.has-burger .contact,html body header.mast.mast.mast.has-burger.product-nav .contact{display:none}
+ html body header.mast.mast.mast.has-burger.open nav{grid-column:1/-1;grid-row:2;display:flex;flex-direction:column;align-items:stretch;justify-content:flex-start;gap:2px;margin:10px 0 0;padding:8px 0 0;border-top:1px solid #e3e8f4}
+ html body header.mast.mast.mast.has-burger.open nav>a:nth-child(n),html body header.mast.mast.mast.has-burger.open.product-nav nav>a:nth-child(n){justify-content:flex-start;height:46px;min-height:46px;margin:0;padding:0 16px;border-radius:14px;font-size:15.5px}
+ html body header.mast.mast.mast.has-burger.open nav details.policy{position:static;height:auto;margin:0}
+ html body header.mast.mast.mast.has-burger.open nav details.policy summary{width:100%;height:46px;min-height:46px;justify-content:space-between;padding:0 18px 0 17px;border-radius:14px;font-size:15.5px;color:#2b3652;background:#f1f5ff}
+ html body header.mast.mast.mast.has-burger.open nav details.policy[open] summary{color:#fff;background:#2350dd}
+ html body header.mast.mast.mast.has-burger.open nav details.policy .drop,html body header.mast.mast.mast.has-burger.open.product-nav nav details.policy .drop{position:static;min-width:0;margin:4px 0 0;padding:0 0 0 14px;border:0;border-radius:0;box-shadow:none}
+ html body header.mast.mast.mast.has-burger.open .contact,html body header.mast.mast.mast.has-burger.open.product-nav .contact{grid-column:1/-1;grid-row:3;display:flex;width:100%;height:46px;min-height:46px;margin:8px 0 0;font-size:15px}
+}
+@media(prefers-reduced-motion:reduce){html body header.mast .burger i{transition:none}}
+html body .studio-footer .brand strong{display:inline;margin:0;padding:0;min-height:0;font-size:inherit;font-weight:800;color:#2350dd!important}

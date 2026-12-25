@@ -26,3 +26,31 @@
  addEventListener('resize', mark);
  mark();
 })();
+
+// Phone and tablet: one line with the logo and a three-line menu button.
+(() => {
+ const head = document.querySelector('header.mast');
+ const wrap = head && head.querySelector('.wrap');
+ const nav = head && head.querySelector('nav');
+ if (!wrap || !nav) return;
+ const button = document.createElement('button');
+ button.type = 'button';
+ button.className = 'burger';
+ button.innerHTML = '<i></i><i></i><i></i>';
+ nav.id = nav.id || 'siteMenu';
+ button.setAttribute('aria-controls', nav.id);
+ wrap.appendChild(button);
+ head.classList.add('has-burger');
+ const set = open => {
+  head.classList.toggle('open', open);
+  button.setAttribute('aria-expanded', open);
+  button.setAttribute('aria-label', open ? 'Close menu' : 'Open menu');
+  if (!open) { const more = head.querySelector('details.policy'); if (more) more.open = false; }
+ };
+ set(false);
+ button.addEventListener('click', () => set(!head.classList.contains('open')));
+ head.addEventListener('click', e => { if (e.target.closest('a')) set(false); });
+ document.addEventListener('click', e => { if (!head.contains(e.target)) set(false); });
+ document.addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); button.focus(); } });
+ matchMedia('(min-width:981px)').addEventListener('change', e => { if (e.matches) set(false); });
+})();
