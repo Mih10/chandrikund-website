@@ -1,38 +1,81 @@
-/* One header for every page: even spacing, a colour for each item, current place highlighted. */
-html body header.mast nav{gap:6px;align-items:center}
-html body header.mast nav a:nth-child(n){--c:#2350dd;display:inline-flex;align-items:center;justify-content:center;min-height:40px;height:40px;margin:0;padding:0 16px;border-radius:40px;font-size:15px;font-weight:600;line-height:1;color:#344462;white-space:nowrap;text-decoration:none;transition:color .2s,background .2s,transform .2s}
-html body header.mast nav a:nth-child(n)::after{content:none}
-html body header.mast nav a:nth-child(2){--c:#8b45d9}
-html body header.mast nav a:nth-child(3){--c:#c2255c}
-html body header.mast nav a:nth-child(4){--c:#087f5b}
-html body header.mast nav a:nth-child(5){--c:#c2500a}
-html body header.mast nav a:nth-child(n):is(:hover,:focus-visible){color:var(--c);background:color-mix(in srgb,var(--c) 11%,#fff);transform:translateY(-2px)}
-html body header.mast nav a:nth-child(n)[aria-current]{color:var(--c);background:color-mix(in srgb,var(--c) 14%,#fff);font-weight:800}
-html body header.mast nav a:nth-child(n):active{transform:scale(.95)}
-html body header.mast nav details.policy{display:inline-flex;align-items:center;height:40px;margin:0}
-html body header.mast nav details.policy summary{height:40px;min-height:40px;box-sizing:border-box;line-height:1;font-size:15px}
-html body header.mast nav details.policy .drop a:nth-child(n){height:auto;min-height:40px;justify-content:flex-start;border-radius:0 12px 12px 0;padding:0 14px;font-size:14px}
-html body header.mast nav details.policy .drop a:nth-child(n):is(:hover,:focus-visible,[aria-current]){color:#fff;background:var(--c)}
-html body header.mast nav details.policy .drop a:nth-child(2){--c:#8b45d9}
-html body header.mast nav details.policy .drop a:nth-child(3){--c:#099268}
-html body header.mast nav details.policy .drop a:nth-child(4){--c:#e8590c}
-html body header.mast .wrap>.contact{display:inline-flex;align-items:center;justify-content:center;gap:10px;height:44px;min-height:44px;box-sizing:border-box;margin-block:0;padding:0 22px;border-radius:40px;font-size:15px;line-height:1;transition:transform .2s,filter .2s}
-html body header.mast .wrap>.contact:hover{transform:translateY(-2px);filter:brightness(1.12)}
-html body header.mast .wrap>.contact:active{transform:scale(.95)}
-@media(min-width:1101px){
- html body header.mast .wrap{display:flex;flex-wrap:nowrap;align-items:center;column-gap:18px}
- html body header.mast .wrap>.brand{margin-right:auto}
- html body header.mast .wrap>nav{order:0;width:auto;margin:0}
- html body header.mast .wrap>.contact{order:1;margin:0}
+/* One floating bar on every page: logo left, page links in the middle, one button right. */
+html body header.mast.mast.mast{position:relative;z-index:30;margin:0;padding:12px 0;background:transparent;border:0;box-shadow:none;backdrop-filter:none}
+html body header.mast.mast.mast .wrap{position:relative;display:grid;grid-template-columns:auto 1fr auto;align-items:center;gap:0 12px;box-sizing:border-box;width:min(1140px,calc(100% - 28px));max-width:none;margin:0 auto;padding:7px 8px;background:#fff;border:1px solid #d9deea;border-radius:999px;box-shadow:0 0 0 5px #eef0f6,0 16px 30px -20px #101a3d80}
+html body header.mast.mast.mast .brand{grid-column:1;grid-row:1;display:flex;justify-self:start;align-items:center;gap:10px;margin:0;font-size:18px!important;white-space:nowrap}
+html body header.mast.mast.mast .brand img.studio-logo{display:block;width:44px;height:44px;border-radius:50%}
+html body header.mast.mast.mast nav{grid-column:2/4;grid-row:1;display:flex;flex-wrap:nowrap;align-items:center;justify-content:center;gap:4px;width:auto;margin:0;padding:0;order:0}
+html body header.mast.mast.mast:not(.product-nav) nav{grid-column:2}
+html body header.mast.mast.mast nav>a:nth-child(n),html body header.mast.mast.mast nav>a:nth-child(n)[aria-current]{display:inline-flex;align-items:center;justify-content:center;box-sizing:border-box;height:40px;min-height:40px;margin:0;padding:0 15px;border:1.5px solid transparent;border-radius:999px;box-shadow:none;transform:none;font-size:14.5px;font-weight:600;line-height:1;color:#2b3652;background:transparent;white-space:nowrap;text-decoration:none;transition:color .2s,background-color .2s,border-color .2s,transform .2s}
+html body header.mast.mast.mast nav>a:nth-child(n)::after{content:none}
+html body header.mast.mast.mast nav>a:nth-child(n)[aria-current]{color:#fff;background:#2350dd;border-color:#2350dd;font-weight:800}
+html body header.mast.mast.mast nav>a:nth-child(n):is(:hover,:focus-visible){color:#fff;background:#2350dd;border-color:#2350dd}
+html body header.mast.mast.mast nav>a:nth-child(n):active{transform:scale(.95)}
+html body header.mast.mast.mast.product-nav nav>a:first-child{margin-left:auto}
+html body header.mast.mast.mast .contact{grid-column:3;grid-row:1;order:0;display:inline-flex;align-items:center;justify-content:center;gap:8px;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 22px;border:0;border-radius:999px;font-size:14.5px;font-weight:700;line-height:1;color:#fff;background:#2350dd;box-shadow:none;white-space:nowrap;text-decoration:none;transition:background-color .2s,transform .2s}
+html body header.mast.mast.mast .contact:is(:hover,:focus-visible){color:#fff;background:#2350dd;filter:none;transform:none}
+html body header.mast.mast.mast .contact:active{transform:scale(.95)}
+html body header.mast.mast.mast.product-nav .contact{display:none}
+
+/* Policies button and its list */
+html body header.mast.mast.mast nav details.policy{position:relative;margin:0 0 0 auto;padding:0;height:44px;border:0;background:none;box-shadow:none}
+html body header.mast.mast.mast nav details.policy summary{display:inline-flex;align-items:center;gap:9px;box-sizing:border-box;height:44px;min-height:44px;margin:0;padding:0 22px;list-style:none;cursor:pointer;border:0;border-radius:999px;font-family:inherit;font-size:14.5px;font-weight:700;line-height:1;color:#fff;background:#2350dd;box-shadow:none;transform:none;filter:none;white-space:nowrap;transition:background-color .2s,transform .2s}
+html body header.mast.mast.mast nav details.policy summary::-webkit-details-marker{display:none}
+html body header.mast.mast.mast nav details.policy summary::before{content:none}
+html body header.mast.mast.mast nav details.policy summary::after{content:"";position:static;width:6px;height:6px;margin:0;padding:0;border:solid currentColor;border-width:0 2px 2px 0;background:none;transform:translateY(-2px) rotate(45deg);transition:transform .25s}
+html body header.mast.mast.mast nav details.policy[open] summary::after{transform:translateY(1px) rotate(225deg)}
+html body header.mast.mast.mast nav details.policy summary:is(:hover,:focus-visible),html body header.mast.mast.mast nav details.policy[open] summary{color:#fff;background:#2350dd}
+html body header.mast.mast.mast nav details.policy summary:active{transform:scale(.95)}
+html body header.mast.mast.mast nav details.policy .drop{position:absolute;right:0;top:calc(100% + 14px);z-index:40;display:flex;flex-direction:column;gap:2px;min-width:200px;padding:8px;background:#fff;border:1px solid #d9deea;border-radius:18px;box-shadow:0 24px 40px -20px #101a3d66}
+html body header.mast.mast.mast nav details.policy .drop a:nth-child(n){display:flex;align-items:center;flex:none;box-sizing:border-box;height:42px;margin:0;padding:0 16px;border:0;border-radius:11px;font-size:14.5px;font-weight:600;line-height:1.2;color:#2b3652;background:transparent;white-space:nowrap;text-decoration:none;transition:color .2s,background-color .2s}
+html body header.mast.mast.mast nav details.policy .drop a:nth-child(n)::after{content:none}
+html body header.mast.mast.mast nav details.policy .drop a:nth-child(n)[aria-current]{color:#fff;background:#2350dd;font-weight:800}
+html body header.mast.mast.mast nav details.policy .drop a:nth-child(n):is(:hover,:focus-visible){color:#fff;background:#2350dd}
+
+@media(min-width:981px) and (max-width:1100px){
+ html body header.mast.mast.mast .brand{font-size:16px!important}
+ html body header.mast.mast.mast nav>a:nth-child(n){padding:0 10px;font-size:13.5px}
 }
-@media(max-width:760px){
- html body header.mast nav{gap:2px;justify-content:center}
- html body header.mast.product-nav nav{justify-content:space-between;gap:0}
- html body header.mast nav a:nth-child(n){height:32px;min-height:32px;padding:0 12px;font-size:13px}
- html body header.mast.product-nav nav a:nth-child(n){padding:0 5px;font-size:clamp(9.8px,2.8vw,13px)}
- html body header.mast nav details.policy{height:32px}
- html body header.mast nav details.policy summary{height:30px;min-height:30px;font-size:clamp(9.8px,2.8vw,13px);padding:0 8px}
- html body header.mast nav details.policy .drop a:nth-child(n){font-size:14px;padding:0 14px}
- html body header.mast .wrap>.contact{height:40px;min-height:40px;padding:0 16px;font-size:13px}
+/* narrow screens: logo and button on top, page links below */
+@media(max-width:980px){
+ html body header.mast.mast.mast{padding:10px 0}
+ html body header.mast.mast.mast .wrap{grid-template-columns:1fr auto;gap:6px 8px;border-radius:26px}
+ html body header.mast.mast.mast .brand{grid-column:1;font-size:16px!important;gap:8px}
+ html body header.mast.mast.mast .brand img.studio-logo{width:38px;height:38px}
+ html body header.mast.mast.mast nav,html body header.mast.mast.mast:not(.product-nav) nav{grid-column:1/-1;grid-row:2;justify-content:center}
+ html body header.mast.mast.mast.product-nav nav{justify-content:space-between;gap:0}
+ html body header.mast.mast.mast.product-nav nav>a:first-child{margin-left:0}
+ html body header.mast.mast.mast .contact{grid-column:2;height:38px;min-height:38px;padding:0 16px;font-size:13px}
+ html body header.mast.mast.mast nav>a:nth-child(n){height:34px;min-height:34px;padding:0 14px;font-size:13px}
+ html body header.mast.mast.mast.product-nav nav>a:nth-child(n){padding:0 6px;font-size:clamp(10px,2.9vw,13.5px)}
+ html body header.mast.mast.mast nav details.policy{position:absolute;top:7px;right:8px;margin:0;height:38px}
+ html body header.mast.mast.mast nav details.policy summary{height:38px;min-height:38px;padding:0 16px;font-size:13px}
 }
-@media(prefers-reduced-motion:reduce){html body header.mast nav a,html body header.mast .wrap>.contact{transition:none!important;transform:none!important}}
+@media(max-width:360px){
+ html body header.mast.mast.mast .brand{font-size:13.5px!important}
+ html body header.mast.mast.mast.product-nav nav>a:nth-child(n){padding:0 3px}
+}
+@media(prefers-reduced-motion:reduce){html body header.mast.mast.mast nav a,html body header.mast.mast.mast .contact,html body header.mast.mast.mast nav summary{transition:none!important;transform:none!important}}
+
+/* one light blue everywhere: the bar and the main buttons */
+html body header.mast.mast.mast .contact:is(:hover,:focus-visible),html body header.mast.mast.mast nav details.policy summary:is(:hover,:focus-visible){transform:translateY(-1px);box-shadow:0 8px 16px -8px #2350dd}
+html body main :is(a.explore,button.explore,a.primary,.craft-actions a.go),html body main :is(a.explore,button.explore,a.primary,.craft-actions a.go):is(:hover,:focus-visible){background:#2350dd;border-color:#2350dd;color:#fff}
+
+/* Hover feedback for links and buttons that had none */
+.reach-cards a,.pitch>a,#visit,.craft-actions a,#appSupport a,.doc p>a,#reset,#motionSwitch,#positions button,dialog button,button[data-screen],.play-demo,.craft ~ section a[href^="mailto:"]{transition:color .25s,background-color .25s,border-color .25s,box-shadow .25s,transform .25s,filter .25s}
+.reach-cards a:hover{color:#c2255c;text-decoration:underline;text-underline-offset:4px;transform:translateY(-2px)}
+.pitch>a:hover{color:#9fd0ff;border-color:#9fd0ff;transform:translateX(4px)}
+main section a[href^="mailto:"]:not(.pitch>a):not(.reach-cards a):hover,#visit:hover{color:#c2255c;text-decoration:underline;text-underline-offset:4px}
+#visit{display:inline-block}#visit:hover{transform:translateX(5px)}
+.craft-actions .go:hover{transform:translateY(-3px);box-shadow:0 14px 26px -12px #2350dd}
+.craft-actions .more:hover{color:#2350dd;transform:translateY(3px)}
+.doc p>a{display:inline-block}.doc p>a:hover{color:#c2255c;transform:translateX(5px)}
+#reset:hover{color:#c2255c;transform:translateY(-2px)}
+#positions button:hover:after{background:#5b7bd0}
+dialog button:hover{filter:brightness(.92);transform:translateY(-2px);box-shadow:0 8px 18px -10px #10224d}
+button[data-screen]:hover{filter:brightness(1.04)}
+@media(prefers-reduced-motion:reduce){.reach-cards a,.pitch>a,#visit,.craft-actions a,.doc p>a,#reset,dialog button{transform:none!important;transition:none}}
+main section a[href]:not([class]){transition:color .25s,transform .25s}
+
+/* home, About us and not-found: page links sit on the right, beside the button */
+@media(min-width:981px){html body header.mast.mast.mast:not(.product-nav) nav{justify-content:flex-end;gap:6px}}
+html body main #brief button#sendInquiry,html body main #brief button#sendInquiry:is(:hover,:focus-visible){background:#2350dd}

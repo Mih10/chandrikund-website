@@ -129,3 +129,15 @@
 /* a lone last card sits in the middle */
 .reach-cards div:last-child:nth-child(odd){grid-column:1/-1;justify-self:center;width:calc(50% - 7px)}
 @media(max-width:560px){.reach-cards div:last-child:nth-child(odd){width:100%}}
+
+/* flat white and blue look: solid colours, soft borders, no colour blends */
+.legal-top{background:radial-gradient(#2350dd1c 1.4px,transparent 1.6px) 0 0/26px 26px,#f3f6fd}
+.legal .glance>div{background:var(--b);box-shadow:none}
+.legal .glance>div:nth-child(1){--b:#2350dd}.legal .glance>div:nth-child(2){--b:#6b32b8}.legal .glance>div:nth-child(3){--b:#0b7a70}.legal .glance>div:nth-child(4){--b:#c04a22}
+.legal section.reach{background:#fff;border:1.5px solid #c3d4fb;box-shadow:8px 8px 0 #dfe8ff;margin:0 8px 26px 0}
+.legal section.reach h2 em{color:#2350dd}
+.legal .reach-cards div{background:#f3f6fd;border:1.5px solid #c3d4fb;border-radius:14px;box-shadow:none;transition:background-color .2s,color .2s,box-shadow .2s,transform .2s}
+.legal .reach-cards div:hover{background:#2350dd;border-color:#2350dd;color:#fff;box-shadow:4px 4px 0 #c3d4fb;transform:translate(-2px,-3px)}
+.legal .reach-cards div:hover :is(small,strong,a){color:#fff}
+.legal .reach-cards a:hover{color:#fff;transform:none}
+@media(prefers-reduced-motion:reduce){.legal .reach-cards div,.legal .reach-cards div:hover{transform:none;transition:none}}
