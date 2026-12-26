@@ -54,3 +54,10 @@
  document.addEventListener('keydown', e => { if (e.key === 'Escape' && head.classList.contains('open')) { set(false); button.focus(); } });
  matchMedia('(min-width:981px)').addEventListener('change', e => { if (e.matches) set(false); });
 })();
+
+// Visitor counting: the cookie question lives in consent.js, next to this file.
+(() => {
+ const script = document.createElement('script');
+ script.src = new URL('consent.js?v=1', document.currentScript.src).href;
+ document.body.appendChild(script);
+})();
