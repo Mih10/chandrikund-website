@@ -23,10 +23,10 @@
    frame++;
    phones.forEach((phone,i)=>{
      const old=phone.querySelector('img'), shot=new Image();
-     const n=frame%files[i].length, label=(i?'Chandranidhi':'Chandrakram')+' — '+labels[i][n];
+     const n=frame%files[i].length, label=(i?'Chand₹aNidhi':'Chandrakram')+' — '+labels[i][n];
      shot.className='next-shot';
      shot.alt='';
-     shot.src='img/'+files[i][n]+'.webp?v=7';
+     shot.src='img/'+files[i][n]+'.webp?v=8';
      shot.decode().then(()=>{
        if(!running()||old!==phone.firstElementChild)return;
        phone.append(shot);

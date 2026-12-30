@@ -58,6 +58,6 @@
 // Visitor counting: the cookie question lives in consent.js, next to this file.
 (() => {
  const script = document.createElement('script');
- script.src = new URL('consent.js?v=1', document.currentScript.src).href;
+ script.src = new URL('consent.js?v=3', document.currentScript.src).href;
  document.body.appendChild(script);
 })();

@@ -6,12 +6,12 @@ window.projects = [
     "status": "Coming soon on Google Play",
     "description": "Pick your top three tasks, set reminders and build a daily streak.",
     "url": "chandrakram/",
-    "cover": "img/kram-1.webp?v=7",
-    "second": "img/kram-2.webp?v=7",
+    "cover": "img/kram-1.webp?v=8",
+    "second": "img/kram-2.webp?v=8",
     "icon": "img/kram-icon.webp"
   },
   {
-    "title": "Chandranidhi",
+    "title": "Chand₹aNidhi",
     "creator": "Chandrikund AI Labs",
     "category": "Android app",
     "status": "Coming soon on Google Play",

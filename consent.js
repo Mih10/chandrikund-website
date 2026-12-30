@@ -40,7 +40,7 @@
 .cookie .row{display:flex;gap:10px;margin:0;padding:0}
 .cookie .row button{flex:1;min-height:44px;border-radius:999px;border:1.5px solid #2350dd;font:600 14px Manrope,system-ui,sans-serif;cursor:pointer;background:#fff;color:#2350dd}
 .cookie .row button.yes{background:#2350dd;color:#fff}
-.cookie-link{display:block;margin:12px auto 0;padding:8px;background:none;border:0;color:inherit;opacity:.8;font:600 13px Manrope,system-ui,sans-serif;text-decoration:underline;cursor:pointer}`;
+.cookie-link{display:inline;align-self:center;margin:0;padding:0;min-height:0;background:none;border:0;color:inherit;opacity:.8;font:inherit;text-decoration:underline;cursor:pointer}`;
  document.head.appendChild(style);
 
  let box;
@@ -67,14 +67,15 @@
   document.body.appendChild(box);
  }
 
- const footer = document.querySelector('footer');
+ const line = document.querySelector('footer .baseline');
+ const footer = line || document.querySelector('footer');
  if (footer) {
   const link = document.createElement('button');
   link.type = 'button';
   link.className = 'cookie-link';
   link.textContent = 'Cookie settings';
   link.addEventListener('click', ask);
-  footer.appendChild(link);
+  if (line) line.insertBefore(link, line.lastElementChild); else footer.appendChild(link);
  }
 
  if (read() === 'yes') start();

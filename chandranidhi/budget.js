@@ -30,7 +30,7 @@ buttons.forEach(button=>button.onclick=()=>{
  if(button.getAttribute('aria-pressed')==='true')return;
  buttons.forEach(b=>b.setAttribute('aria-pressed',String(b===button)));
  screen.src='app-'+button.dataset.screen+'.webp';
- screen.alt='Chandranidhi '+button.querySelector('strong').textContent+' screen';
+ screen.alt='Chand₹aNidhi '+button.querySelector('strong').textContent+' screen';
  if(!reduced.matches)screen.animate([{opacity:.25,translate:'0 10px'},{opacity:1,translate:'0 0'}],{duration:380});
 });
 const phone=document.querySelector('.show-phone');
